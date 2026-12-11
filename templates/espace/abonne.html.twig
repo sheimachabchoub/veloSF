@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace abonné{% endblock %}
+
+{% block body %}
+    <h1 class="titre-page">Espace abonné</h1>
+    <p class="sous-titre">Bonjour {{ app.user.identite }}</p>
+
+    <div class="carte carte--nuit">
+        <h2 class="carte__titre">Bienvenue sur VéloSF</h2>
+        <p>La mobilité simple à Sfax. La location de vélos sera disponible dans un prochain sprint.</p>
+    </div>
+{% endblock %}

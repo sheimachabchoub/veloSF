@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès refusé{% endblock %}
+
+{% block body %}
+    <div class="alerte alerte--erreur" role="alert">
+        <p class="alerte__titre">Accès refusé (403)</p>
+        Cette page est réservée à un autre rôle. <a href="{{ path('accueil') }}">Revenir à mon espace</a>
+    </div>
+{% endblock %}

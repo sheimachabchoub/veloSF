@@ -1,11 +1,8 @@
-# Enable stateless CSRF protection for forms and logins/logouts
+# Protection CSRF classique (jeton stocké en session) pour les formulaires,
+# la connexion et la déconnexion.
 framework:
     form:
         csrf_protection:
-            token_id: submit
-
+            enabled: true
     csrf_protection:
-        stateless_token_ids:
-            - submit
-            - authenticate
-            - logout
+        enabled: true

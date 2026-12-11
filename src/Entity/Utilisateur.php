@@ -7,6 +7,7 @@ use App\Repository\UtilisateurRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Security\Core\User\EquatableInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -14,7 +15,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[ORM\Table(name: 'utilisateur')]
 #[UniqueEntity(fields: ['email'], message: 'Cette adresse e-mail est déjà utilisée.')]
-class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
+class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface, EquatableInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -181,14 +182,19 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
     /**
-     * Ne stocke en session qu'une empreinte du hash (bonne pratique Symfony 7.3+).
+     * Comparé à chaque requête avec l'utilisateur rechargé depuis la base :
+     * si le compte a été désactivé (ou son mot de passe, e-mail ou rôle changé),
+     * la session en cours est fermée.
      */
-    public function __serialize(): array
+    public function isEqualTo(UserInterface $user): bool
     {
-        $data = (array) $this;
-        $data["\0".self::class."\0motDePasse"] = hash('crc32c', (string) $this->motDePasse);
-
-        return $data;
+        return $user instanceof self
+            && $user->getId() === $this->id
+            && $user->getUserIdentifier() === $this->getUserIdentifier()
+            && $user->getPassword() === $this->motDePasse
+            && $user->getCategorie() === $this->categorie
+            && $user->isActif()
+            && $this->actif;
     }
 
     #[\Deprecated]

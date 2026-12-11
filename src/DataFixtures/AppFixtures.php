@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Acquisition;
 use App\Entity\Fournisseur;
 use App\Entity\Station;
+use App\Entity\Technicien;
 use App\Entity\Utilisateur;
 use App\Entity\Velo;
 use App\Enum\EtatVelo;
@@ -27,6 +28,9 @@ class AppFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $this->creerUtilisateurs($manager);
+        // La clé d'un technicien est l'id de son utilisateur : il faut d'abord enregistrer les utilisateurs.
+        $manager->flush();
+        $this->creerTechniciens($manager);
         $this->creerStations($manager);
         $this->creerVelos($manager);
         $this->creerFournisseurs($manager);
@@ -63,6 +67,23 @@ class AppFixtures extends Fixture
             $this->getReference('station_'.$adresseStation, Station::class)->ajouterVelo($velo);
             $manager->persist($velo);
             $this->addReference('velo_'.$numero, $velo);
+        }
+    }
+
+    private function creerTechniciens(ObjectManager $manager): void
+    {
+        $fiches = [
+            // [référence utilisateur, identifiant, spécialité]
+            ['technicien', 'TEC-01', 'Freinage'],
+            ['specialiste', 'TEC-02', 'Freins et chaîne'],
+            ['technicien_desactive', 'TEC-03', null],
+        ];
+
+        foreach ($fiches as [$reference, $identifiant, $specialite]) {
+            $technicien = (new Technicien($this->getReference('utilisateur_'.$reference, Utilisateur::class)))
+                ->setIdentifiant($identifiant)
+                ->setSpecialite($specialite);
+            $manager->persist($technicien);
         }
     }
 

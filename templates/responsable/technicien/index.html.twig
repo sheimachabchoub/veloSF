@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Techniciens{% endblock %}
+
+{% block body %}
+    <div class="entete-page">
+        <div>
+            <h1 class="titre-page">Techniciens</h1>
+            <p class="sous-titre">Gérer les techniciens du réseau</p>
+        </div>
+        <a href="{{ path('technicien_ajouter') }}" class="bouton">+ Nouveau technicien</a>
+    </div>
+
+    <nav class="filtres" aria-label="Filtrer par spécialité">
+        <a href="{{ path('technicien_index') }}" class="filtre {{ filtre is null ? 'filtre--actif' }}">Tous</a>
+        <a href="{{ path('technicien_index', {categorie: 'TECHNICIEN'}) }}" class="filtre {{ filtre and filtre.value == 'TECHNICIEN' ? 'filtre--actif' }}">Techniciens</a>
+        <a href="{{ path('technicien_index', {categorie: 'TECHNICIEN_SPECIALISTE'}) }}" class="filtre {{ filtre and filtre.value == 'TECHNICIEN_SPECIALISTE' ? 'filtre--actif' }}">Spécialistes</a>
+    </nav>
+
+    <p class="compteur">{{ techniciens|length }} technicien{{ techniciens|length > 1 ? 's' }}</p>
+
+    {% for technicien in techniciens %}
+        {% set compte = technicien.utilisateur %}
+        <article class="carte technicien">
+            <div class="carte__ligne">
+                <div class="identite">
+                    <span class="avatar {{ compte.actif ? 'avatar--menthe' : 'avatar--gris' }}" aria-hidden="true">{{ compte.initiales }}</span>
+                    <div>
+                        <h2 class="carte__titre identite__nom">{{ compte.identite }}</h2>
+                        <p class="carte__meta">
+                            <span class="categorie">{{ compte.categorie.libelle }}</span>{{ technicien.specialite ? ' • ' ~ technicien.specialite }}
+                            · {{ technicien.identifiant }} · {{ compte.email }}
+                        </p>
+                    </div>
+                </div>
+                <div class="actions">
+                    {% if compte.actif %}
+                        <span class="badge badge--actif">Actif</span>
+                    {% else %}
+                        <span class="badge badge--desactive">Désactivé</span>
+                    {% endif %}
+                    <a href="{{ path('technicien_modifier', {id: compte.id}) }}" class="bouton bouton--secondaire bouton--petit">Modifier</a>
+                    <form method="post" action="{{ path('technicien_activation', {id: compte.id}) }}"
+                          data-controller="confirmation"
+                          data-confirmation-message-value="{{ compte.actif ? 'Désactiver le compte de ' ~ compte.identite ~ ' ? Il ne pourra plus se connecter.' : 'Réactiver le compte de ' ~ compte.identite ~ ' ?' }}"
+                          data-action="submit->confirmation#confirmer">
+                        <input type="hidden" name="_token" value="{{ csrf_token('activation_technicien_' ~ compte.id) }}">
+                        <button type="submit" class="bouton {{ compte.actif ? 'bouton--danger' : 'bouton--secondaire' }} bouton--petit">
+                            {{ compte.actif ? 'Désactiver' : 'Activer' }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    {% else %}
+        <div class="carte vide">Aucun technicien dans cette catégorie.</div>
+    {% endfor %}
+{% endblock %}

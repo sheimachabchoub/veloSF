@@ -19,10 +19,10 @@
                 <a class="logo" href="{{ path('accueil') }}">VéloSF</a>
                 {% if app.user %}
                     <div class="entete__utilisateur">
-                        <span class="entete__nom">
+                        <a class="entete__nom" href="{{ path('profil') }}" title="Mon profil">
                             <span class="avatar" aria-hidden="true">{{ app.user.initiales }}</span>
                             <span class="entete__identite">{{ app.user.identite }}</span>
-                        </span>
+                        </a>
                         <form method="post" action="{{ path('deconnexion') }}" class="entete__deconnexion">
                             <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
                             <button type="submit" class="bouton bouton--lien">Déconnexion</button>
@@ -44,6 +44,7 @@
                     {% elseif is_granted('ROLE_ABONNE') %}
                         <a href="{{ path('abonne_accueil') }}" class="menu__lien {{ route == 'abonne_accueil' ? 'menu__lien--actif' }}">Mon espace</a>
                     {% endif %}
+                    <a href="{{ path('profil') }}" class="menu__lien {{ route == 'profil' ? 'menu__lien--actif' }}">Mon profil</a>
                 </nav>
             {% endif %}
         </header>

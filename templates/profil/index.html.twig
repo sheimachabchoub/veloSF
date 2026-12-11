@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+<div class="carte--etroite">
+    <h1 class="titre-page">Mon profil</h1>
+    <p class="sous-titre">Consulter et modifier mes informations</p>
+
+    <div class="carte carte--nuit">
+        <div class="identite">
+            <span class="avatar avatar--grand" aria-hidden="true">{{ app.user.initiales }}</span>
+            <div>
+                <div class="identite__nom profil-nom">{{ app.user.identite }}</div>
+                <p class="profil-email">{{ app.user.email }}</p>
+            </div>
+        </div>
+        <p><span class="badge badge--actif">Rôle : {{ app.user.categorie.libelle }}</span></p>
+    </div>
+
+    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+        {{ form_errors(form) }}
+        <section class="carte">
+            <h2 class="carte__titre">Informations</h2>
+            {{ form_row(form.identite) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.telephone) }}
+            {{ form_row(form.adresse) }}
+        </section>
+
+        <section class="carte">
+            <h2 class="carte__titre">Sécurité</h2>
+            {{ form_row(form.nouveauMotDePasse.first) }}
+            {{ form_row(form.nouveauMotDePasse.second) }}
+        </section>
+
+        <div class="actions-formulaire">
+            <a href="{{ path('profil') }}" class="bouton bouton--secondaire">Annuler</a>
+            <button type="submit" class="bouton">Enregistrer</button>
+        </div>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

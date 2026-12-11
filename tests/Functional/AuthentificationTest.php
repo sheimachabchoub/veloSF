@@ -156,4 +156,16 @@ class AuthentificationTest extends VeloSFWebTestCase
         self::assertResponseHasHeader('Content-Security-Policy');
         self::assertResponseHeaderSame('X-Frame-Options', 'DENY');
     }
+
+    /** Anomalie A-02 : un module « data: » dans l'importmap était bloqué par la CSP. */
+    public function testImportmapCompatibleAvecLaCsp(): void
+    {
+        $crawler = $this->client->request('GET', '/login');
+        $csp = (string) $this->client->getResponse()->headers->get('Content-Security-Policy');
+
+        self::assertStringNotContainsString('data:application/javascript', $crawler->filter('script[type=importmap]')->text());
+        preg_match("/'nonce-([^']+)'/", $csp, $nonce);
+        self::assertSame($nonce[1], $crawler->filter('script[type=importmap]')->attr('nonce'));
+        self::assertSelectorExists('link[rel=stylesheet][href*="styles/app"]');
+    }
 }

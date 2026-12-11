@@ -4,6 +4,8 @@ namespace App\DataFixtures;
 
 use App\Entity\Station;
 use App\Entity\Utilisateur;
+use App\Entity\Velo;
+use App\Enum\EtatVelo;
 use App\Enum\CategorieUtilisateur;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -24,7 +26,26 @@ class AppFixtures extends Fixture
     {
         $this->creerUtilisateurs($manager);
         $this->creerStations($manager);
+        $this->creerVelos($manager);
         $manager->flush();
+    }
+
+    private function creerVelos(ObjectManager $manager): void
+    {
+        $velos = [
+            // [numéro de série, type, couleur, état, station]
+            ['VS-1042', 'Vélo urbain', 'Bleu', EtatVelo::DISPONIBLE, 'Centre-ville'],
+            ['VS-1048', 'Vélo urbain', 'Blanc', EtatVelo::DISPONIBLE, 'Centre-ville'],
+            ['VS-2001', 'VTT', 'Vert', EtatVelo::A_REPARER, 'ISET Sfax'],
+        ];
+
+        foreach ($velos as [$numero, $type, $couleur, $etat, $adresseStation]) {
+            $velo = (new Velo())->setNumeroSerie($numero)->setType($type)->setCouleur($couleur)->setEtat($etat);
+            // Le compteur nombreVelosPresents est tenu à jour par la station.
+            $this->getReference('station_'.$adresseStation, Station::class)->ajouterVelo($velo);
+            $manager->persist($velo);
+            $this->addReference('velo_'.$numero, $velo);
+        }
     }
 
     private function creerStations(ObjectManager $manager): void

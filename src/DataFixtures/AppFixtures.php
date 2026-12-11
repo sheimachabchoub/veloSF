@@ -2,16 +2,52 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Utilisateur;
+use App\Enum\CategorieUtilisateur;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+/**
+ * Données de test du Sprint 1. Mot de passe commun : velosf2026.
+ */
 class AppFixtures extends Fixture
 {
+    public const MOT_DE_PASSE = 'velosf2026';
+
+    public function __construct(private readonly UserPasswordHasherInterface $hasher)
+    {
+    }
+
     public function load(ObjectManager $manager): void
     {
-        // $product = new Product();
-        // $manager->persist($product);
-
+        $this->creerUtilisateurs($manager);
         $manager->flush();
+    }
+
+    private function creerUtilisateurs(ObjectManager $manager): void
+    {
+        $comptes = [
+            // [référence, identité, e-mail, catégorie, téléphone, adresse, actif]
+            ['responsable', 'Boshra Ben Bey', 'responsable@velosf.tn', CategorieUtilisateur::RESPONSABLE, '+216 22 345 678', 'Route de Tunis km 4, Sfax', true],
+            ['abonne', 'Sarra Abonnée', 'abonne@velosf.tn', CategorieUtilisateur::ABONNE, '+216 98 111 222', 'Avenue Habib Bourguiba, Sfax', true],
+            ['technicien', 'Mouhib Bousnina', 'technicien@velosf.tn', CategorieUtilisateur::TECHNICIEN, '+216 55 444 333', null, true],
+            ['specialiste', 'Amir Jaziri', 'specialiste@velosf.tn', CategorieUtilisateur::TECHNICIEN_SPECIALISTE, '+216 50 777 888', null, true],
+            ['technicien_desactive', 'Yesine Chaabouni', 'desactive@velosf.tn', CategorieUtilisateur::TECHNICIEN, null, null, false],
+        ];
+
+        foreach ($comptes as [$reference, $identite, $email, $categorie, $telephone, $adresse, $actif]) {
+            $utilisateur = (new Utilisateur())
+                ->setIdentite($identite)
+                ->setEmail($email)
+                ->setCategorie($categorie)
+                ->setTelephone($telephone)
+                ->setAdresse($adresse)
+                ->setActif($actif);
+            $utilisateur->setMotDePasse($this->hasher->hashPassword($utilisateur, self::MOT_DE_PASSE));
+
+            $manager->persist($utilisateur);
+            $this->addReference('utilisateur_'.$reference, $utilisateur);
+        }
     }
 }

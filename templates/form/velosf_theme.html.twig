@@ -1,0 +1,43 @@
+{% use 'form_div_layout.html.twig' %}
+
+{# Une ligne de formulaire = libellé + champ + aide + erreurs en français #}
+{%- block form_row -%}
+    {%- set widget_attr = {} -%}
+    {%- if help is not empty -%}
+        {%- set widget_attr = {attr: {'aria-describedby': id ~ '_help'}} -%}
+    {%- endif -%}
+    <div class="champ{{ (not compound or force_error|default(false)) and not valid ? ' champ--erreur' }}">
+        {{- form_label(form) -}}
+        {{- form_widget(form, widget_attr) -}}
+        {{- form_help(form) -}}
+        {{- form_errors(form) -}}
+    </div>
+{%- endblock form_row -%}
+
+{%- block checkbox_row -%}
+    <div class="champ">
+        <label class="case">{{ form_widget(form) }} {{ label is not same as(false) ? (label is empty ? name|humanize : label) }}</label>
+        {{- form_help(form) -}}
+        {{- form_errors(form) -}}
+    </div>
+{%- endblock checkbox_row -%}
+
+{%- block form_errors -%}
+    {%- if errors|length > 0 -%}
+        {%- if compound and form.parent is null -%}
+            <div class="alerte alerte--erreur" role="alert">
+                {%- for error in errors -%}<div>{{ error.message }}</div>{%- endfor -%}
+            </div>
+        {%- else -%}
+            <ul class="champ__erreurs">
+                {%- for error in errors -%}<li>{{ error.message }}</li>{%- endfor -%}
+            </ul>
+        {%- endif -%}
+    {%- endif -%}
+{%- endblock form_errors -%}
+
+{%- block form_help -%}
+    {%- if help is not empty -%}
+        <p id="{{ id }}_help" class="champ__aide">{{ help|trans(help_translation_parameters, translation_domain) }}</p>
+    {%- endif -%}
+{%- endblock form_help -%}

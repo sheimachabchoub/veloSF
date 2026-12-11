@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace technicien{% endblock %}
+
+{% block body %}
+    <h1 class="titre-page">Espace technicien</h1>
+    <p class="sous-titre">Bonjour {{ app.user.identite }}</p>
+
+    <div class="carte carte--nuit">
+        <h2 class="carte__titre">{{ app.user.categorie.libelle }}</h2>
+        <p>Vos missions et interventions apparaîtront ici dans un prochain sprint.</p>
+    </div>
+{% endblock %}

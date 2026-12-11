@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+    <h1 class="titre-page">{{ titre }}</h1>
+    <p class="sous-titre">Un technicien spécialiste a obligatoirement une spécialité.</p>
+
+    <div class="carte carte--etroite">
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_errors(form) }}
+            {{ form_row(form.identite) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.telephone) }}
+            {{ form_row(form.categorie) }}
+            {{ form_row(form.specialite) }}
+            {{ form_row(form.identifiant) }}
+            {% if form.motDePasse is defined %}
+                {{ form_row(form.motDePasse) }}
+            {% endif %}
+            <div class="actions-formulaire">
+                <a href="{{ path('technicien_index') }}" class="bouton bouton--secondaire">Annuler</a>
+                <button type="submit" class="bouton">{{ form.motDePasse is defined ? 'Créer le compte' : 'Enregistrer' }}</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

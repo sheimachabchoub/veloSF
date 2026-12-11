@@ -37,6 +37,7 @@
                         <a href="{{ path('responsable_tableau_de_bord') }}" class="menu__lien {{ route == 'responsable_tableau_de_bord' ? 'menu__lien--actif' }}">Tableau de bord</a>
                         <a href="{{ path('station_index') }}" class="menu__lien {{ route starts with 'station_' ? 'menu__lien--actif' }}">Stations</a>
                         <a href="{{ path('velo_index') }}" class="menu__lien {{ route starts with 'velo_' ? 'menu__lien--actif' }}">Vélos</a>
+                        <a href="{{ path('fournisseur_index') }}" class="menu__lien {{ route starts with 'fournisseur_' ? 'menu__lien--actif' }}">Fournisseurs</a>
                     {% elseif is_granted('ROLE_TECHNICIEN') %}
                         <a href="{{ path('technicien_accueil') }}" class="menu__lien {{ route == 'technicien_accueil' ? 'menu__lien--actif' }}">Mon espace</a>
                     {% elseif is_granted('ROLE_ABONNE') %}

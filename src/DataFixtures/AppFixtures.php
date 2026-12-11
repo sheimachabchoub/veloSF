@@ -2,6 +2,8 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Acquisition;
+use App\Entity\Fournisseur;
 use App\Entity\Station;
 use App\Entity\Utilisateur;
 use App\Entity\Velo;
@@ -27,7 +29,23 @@ class AppFixtures extends Fixture
         $this->creerUtilisateurs($manager);
         $this->creerStations($manager);
         $this->creerVelos($manager);
+        $this->creerFournisseurs($manager);
         $manager->flush();
+    }
+
+    private function creerFournisseurs(ObjectManager $manager): void
+    {
+        $cycloMed = (new Fournisseur())->setInformations('CycloMed SARL — Sfax — 74 412 300');
+        $ecoRide = (new Fournisseur())->setInformations('EcoRide Import — Sousse — 73 228 904');
+        $manager->persist($cycloMed);
+        $manager->persist($ecoRide);
+
+        // CycloMed est lié à une acquisition : sa suppression doit être refusée.
+        $acquisition = (new Acquisition())
+            ->setDateAcquisition(new \DateTimeImmutable('2026-09-15'))
+            ->setFournisseur($cycloMed)
+            ->setVelo($this->getReference('velo_VS-1042', Velo::class));
+        $manager->persist($acquisition);
     }
 
     private function creerVelos(ObjectManager $manager): void

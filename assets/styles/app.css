@@ -145,6 +145,7 @@ a { color: var(--bleu-action); }
 /* ---------- Tableaux / listes ---------- */
 .recherche { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .recherche input { flex: 1 1 220px; }
+.recherche__formulaire { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 auto; margin: 0; }
 .compteur { color: var(--gris-texte); font-weight: 600; margin: 4px 0 12px; }
 .filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .filtre { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gris-bordure); background: var(--blanc); color: var(--bleu-nuit); text-decoration: none; font-weight: 600; font-size: 14px; }

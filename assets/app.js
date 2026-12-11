@@ -1,2 +1,3 @@
 import './stimulus_bootstrap.js';
-import './styles/app.css';
+// La feuille de style est chargée par une balise <link> dans base.html.twig :
+// l'importer ici créerait une entrée « data: » bloquée par la CSP.

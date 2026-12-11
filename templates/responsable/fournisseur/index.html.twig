@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fournisseurs{% endblock %}
+
+{% block body %}
+    <h1 class="titre-page">Fournisseurs</h1>
+    <p class="sous-titre">Tracer l'origine des vélos</p>
+
+    <div class="recherche">
+        <form method="get" action="{{ path('fournisseur_index') }}" class="recherche__formulaire" role="search">
+            <input type="search" name="q" value="{{ recherche }}" class="saisie" placeholder="Rechercher un fournisseur" aria-label="Rechercher un fournisseur">
+            <button type="submit" class="bouton bouton--secondaire">Rechercher</button>
+        </form>
+        <a href="{{ path('fournisseur_ajouter') }}" class="bouton">+ Ajouter</a>
+    </div>
+
+    <p class="compteur">
+        {{ lignes|length }} fournisseur{{ lignes|length > 1 ? 's' }}
+        {% if recherche %} pour « {{ recherche }} » · <a href="{{ path('fournisseur_index') }}">tout afficher</a>{% endif %}
+    </p>
+
+    {% for ligne in lignes %}
+        {% set fournisseur = ligne.fournisseur %}
+        <article class="carte fournisseur">
+            <h2 class="carte__titre">{{ fournisseur.informations }}</h2>
+            <div class="actions">
+                <span class="badge {{ ligne.nbAcquisitions > 0 ? 'badge--positif' : '' }}">
+                    {{ ligne.nbAcquisitions }} vélo{{ ligne.nbAcquisitions > 1 ? 's' }} fourni{{ ligne.nbAcquisitions > 1 ? 's' }}
+                </span>
+                <a href="{{ path('fournisseur_modifier', {id: fournisseur.id}) }}" class="bouton bouton--secondaire bouton--petit">Modifier</a>
+                {{ include('_partials/bouton_supprimer.html.twig', {
+                    action: path('fournisseur_supprimer', {id: fournisseur.id}),
+                    jeton: 'supprimer_fournisseur_' ~ fournisseur.id,
+                    confirmation: 'Supprimer le fournisseur « ' ~ fournisseur.informations ~ ' » ?',
+                }) }}
+            </div>
+        </article>
+    {% else %}
+        <div class="carte vide">
+            {{ recherche ? 'Aucun fournisseur ne correspond à votre recherche.' : 'Aucun fournisseur pour le moment.' }}
+        </div>
+    {% endfor %}
+{% endblock %}

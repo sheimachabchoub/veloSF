@@ -5,6 +5,7 @@ namespace App\Service;
 use App\Entity\Station;
 use App\Entity\Velo;
 use App\Exception\RegleMetierException;
+use App\Repository\AcquisitionRepository;
 use App\Repository\VeloRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -19,6 +20,7 @@ class VeloService
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly VeloRepository $velos,
+        private readonly AcquisitionRepository $acquisitions,
     ) {
     }
 
@@ -50,9 +52,19 @@ class VeloService
         $this->em->flush();
     }
 
-    /** Suppression : le vélo est retiré de sa station (compteur -1). */
+    /**
+     * Suppression : refusée si le vélo est lié à une acquisition (traçabilité),
+     * sinon le vélo est retiré de sa station (compteur -1).
+     */
     public function supprimerVelo(Velo $velo): void
     {
+        if ($this->acquisitions->veloEstAcquis($velo)) {
+            throw new RegleMetierException(sprintf(
+                'Suppression impossible : le vélo %s est lié à une acquisition. Il doit rester enregistré pour tracer son origine.',
+                $velo->getNumeroSerie(),
+            ));
+        }
+
         $velo->getStation()?->retirerVelo($velo);
         $this->em->remove($velo);
         $this->em->flush();

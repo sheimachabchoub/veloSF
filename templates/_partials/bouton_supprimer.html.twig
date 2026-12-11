@@ -1,0 +1,8 @@
+{# Paramètres : action (URL), jeton (id CSRF), confirmation (texte), libelle (optionnel) #}
+<form method="post" action="{{ action }}"
+      data-controller="confirmation"
+      data-confirmation-message-value="{{ confirmation }}"
+      data-action="submit->confirmation#confirmer">
+    <input type="hidden" name="_token" value="{{ csrf_token(jeton) }}">
+    <button type="submit" class="bouton bouton--danger bouton--petit">{{ libelle|default('Supprimer') }}</button>
+</form>

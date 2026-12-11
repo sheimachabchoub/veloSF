@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block body %}
+    <h1 class="titre-page">{{ titre }}</h1>
+    <p class="sous-titre">Les champs marqués sont obligatoires.</p>
+
+    <div class="carte carte--etroite">
+        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
+            {{ form_errors(form) }}
+            {{ form_row(form.adresse) }}
+            {% if station.id %}
+                <p class="carte__meta">Vélos présents : <strong>{{ station.nombreVelosPresents }}</strong></p>
+            {% endif %}
+            <div class="actions-formulaire">
+                <a href="{{ path('station_index') }}" class="bouton bouton--secondaire">Annuler</a>
+                <button type="submit" class="bouton">Enregistrer</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

@@ -7,7 +7,17 @@
     <p class="sous-titre">Gestion du parc VéloSF</p>
 
     <div class="carte carte--nuit">
-        <h2 class="carte__titre">Bonjour {{ app.user.identite }}</h2>
-        <p>Administrez le parc : stations, vélos, fournisseurs et techniciens.</p>
+        <h2 class="carte__titre">État du réseau</h2>
+        <div class="carte__ligne">
+            <p><span class="chiffre">{{ nb_stations }}</span> station{{ nb_stations > 1 ? 's' }}</p>
+        </div>
+    </div>
+
+    <h2 class="titre-section">Actions rapides</h2>
+    <div class="grille">
+        <a class="tuile" href="{{ path('station_index') }}">
+            <div class="tuile__titre">Stations</div>
+            <div class="tuile__valeur">{{ nb_stations }}</div>
+        </a>
     </div>
 {% endblock %}

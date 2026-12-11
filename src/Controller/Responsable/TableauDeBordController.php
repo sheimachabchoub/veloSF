@@ -2,6 +2,7 @@
 
 namespace App\Controller\Responsable;
 
+use App\Repository\StationRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -11,8 +12,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class TableauDeBordController extends AbstractController
 {
     #[Route('/responsable', name: 'responsable_tableau_de_bord', methods: ['GET'])]
-    public function index(): Response
+    public function index(StationRepository $stations): Response
     {
-        return $this->render('responsable/tableau_de_bord.html.twig');
+        return $this->render('responsable/tableau_de_bord.html.twig', [
+            'nb_stations' => $stations->count([]),
+        ]);
     }
 }

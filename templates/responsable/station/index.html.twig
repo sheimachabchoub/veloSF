@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stations{% endblock %}
+
+{% block body %}
+    <div class="entete-page">
+        <div>
+            <h1 class="titre-page">Stations</h1>
+            <p class="sous-titre">Organiser le parc de vélos</p>
+        </div>
+        <a href="{{ path('station_ajouter') }}" class="bouton">+ Ajouter</a>
+    </div>
+
+    <p class="compteur">{{ stations|length }} station{{ stations|length > 1 ? 's' }}</p>
+
+    {% for station in stations %}
+        <article class="carte station">
+            <div class="carte__ligne">
+                <div>
+                    <h2 class="carte__titre">{{ station.adresse }}</h2>
+                    <p class="carte__meta">
+                        <span class="nombre-velos">{{ station.nombreVelosPresents }}</span>
+                        vélo{{ station.nombreVelosPresents > 1 ? 's' }} présent{{ station.nombreVelosPresents > 1 ? 's' }}
+                    </p>
+                </div>
+                <div class="actions">
+                    <span class="badge {{ station.nombreVelosPresents > 0 ? 'badge--positif' : 'badge--alerte' }}">
+                        {{ station.nombreVelosPresents > 0 ? 'Vélos disponibles' : 'Vide' }}
+                    </span>
+                    <a href="{{ path('station_modifier', {id: station.id}) }}" class="bouton bouton--secondaire bouton--petit">Modifier</a>
+                    {{ include('_partials/bouton_supprimer.html.twig', {
+                        action: path('station_supprimer', {id: station.id}),
+                        jeton: 'supprimer_station_' ~ station.id,
+                        confirmation: station.nombreVelosPresents > 0
+                            ? 'Supprimer la station « ' ~ station.adresse ~ ' » ? Ses ' ~ station.nombreVelosPresents ~ ' vélo(s) ne seront plus rattachés à aucune station.'
+                            : 'Supprimer la station « ' ~ station.adresse ~ ' » ?',
+                    }) }}
+                </div>
+            </div>
+        </article>
+    {% else %}
+        <div class="carte vide">Aucune station pour le moment.</div>
+    {% endfor %}
+{% endblock %}

@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Station;
 use App\Entity\Utilisateur;
 use App\Enum\CategorieUtilisateur;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -22,7 +23,17 @@ class AppFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $this->creerUtilisateurs($manager);
+        $this->creerStations($manager);
         $manager->flush();
+    }
+
+    private function creerStations(ObjectManager $manager): void
+    {
+        foreach (['Centre-ville', 'ISET Sfax', 'Route de Tunis'] as $adresse) {
+            $station = (new Station())->setAdresse($adresse);
+            $manager->persist($station);
+            $this->addReference('station_'.$adresse, $station);
+        }
     }
 
     private function creerUtilisateurs(ObjectManager $manager): void

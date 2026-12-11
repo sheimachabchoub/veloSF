@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vélos{% endblock %}
+
+{% block body %}
+    <div class="entete-page">
+        <div>
+            <h1 class="titre-page">Vélos</h1>
+            <p class="sous-titre">Équilibrer le parc entre les stations</p>
+        </div>
+        <a href="{{ path('velo_ajouter') }}" class="bouton">+ Ajouter</a>
+    </div>
+
+    <p class="compteur">{{ velos|length }} vélo{{ velos|length > 1 ? 's' }}</p>
+
+    {% for velo in velos %}
+        <article class="carte velo">
+            <div class="carte__ligne">
+                <div class="identite">
+                    <span class="avatar avatar--menthe" aria-hidden="true">🚲</span>
+                    <div>
+                        <h2 class="carte__titre numero-serie">{{ velo.numeroSerie }}</h2>
+                        <p class="carte__meta">{{ velo.type }} • {{ velo.couleur }} • {{ velo.station ? 'Station ' ~ velo.station.adresse : 'Aucune station' }}</p>
+                    </div>
+                </div>
+                <div class="actions">
+                    <span class="badge {{ velo.etat.badge }}">{{ velo.etat.libelle }}</span>
+                    <a href="{{ path('velo_modifier', {numeroSerie: velo.numeroSerie}) }}" class="bouton bouton--secondaire bouton--petit">Modifier</a>
+                    {{ include('_partials/bouton_supprimer.html.twig', {
+                        action: path('velo_supprimer', {numeroSerie: velo.numeroSerie}),
+                        jeton: 'supprimer_velo_' ~ velo.numeroSerie,
+                        confirmation: 'Supprimer le vélo ' ~ velo.numeroSerie ~ ' ?',
+                    }) }}
+                </div>
+            </div>
+        </article>
+    {% else %}
+        <div class="carte vide">Aucun vélo pour le moment.</div>
+    {% endfor %}
+{% endblock %}

@@ -9,7 +9,8 @@
     <div class="carte carte--nuit">
         <h2 class="carte__titre">État du réseau</h2>
         <div class="carte__ligne">
-            <p><span class="chiffre">{{ nb_stations }}</span> station{{ nb_stations > 1 ? 's' }}</p>
+            <p><span class="chiffre">{{ nb_velos }}</span> vélo{{ nb_velos > 1 ? 's' }} dans le parc</p>
+            <p>{{ nb_stations }} station{{ nb_stations > 1 ? 's' }}</p>
         </div>
     </div>
 
@@ -18,6 +19,10 @@
         <a class="tuile" href="{{ path('station_index') }}">
             <div class="tuile__titre">Stations</div>
             <div class="tuile__valeur">{{ nb_stations }}</div>
+        </a>
+        <a class="tuile" href="{{ path('velo_index') }}">
+            <div class="tuile__titre">Vélos</div>
+            <div class="tuile__valeur">{{ nb_velos }}</div>
         </a>
     </div>
 {% endblock %}
